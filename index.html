@@ -2,62 +2,56 @@
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-    <title>Roleta dos Esportes</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Roleta da Sorte - Esportes</title>
     <style>
         * {
-            box-sizing: border-box;
             margin: 0;
             padding: 0;
+            box-sizing: border-box;
         }
 
         body {
-            background: linear-gradient(145deg, #1a2a3a, #0f1a24);
+            background: linear-gradient(145deg, #1a1a2e, #16213e);
             min-height: 100vh;
             display: flex;
             justify-content: center;
             align-items: center;
-            font-family: 'Segoe UI', Roboto, system-ui, -apple-system, sans-serif;
-            padding: 16px;
-            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            padding: 20px;
         }
 
         .container {
             background: rgba(255, 255, 255, 0.08);
-            backdrop-filter: blur(4px);
-            border-radius: 48px 48px 32px 32px;
-            padding: 24px 20px 32px;
+            backdrop-filter: blur(12px);
+            border-radius: 48px;
+            padding: 30px 30px 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7);
             max-width: 700px;
             width: 100%;
-            box-shadow: 0 25px 50px -8px rgba(0, 0, 0, 0.8), inset 0 1px 2px rgba(255, 255, 255, 0.1);
-            border: 1px solid rgba(255, 255, 255, 0.06);
-            transition: all 0.2s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            transition: all 0.3s ease;
         }
 
         h1 {
-            color: #f0eae3;
-            text-align: center;
-            font-weight: 600;
-            font-size: clamp(1.6rem, 6vw, 2.6rem);
+            color: #f8f9fa;
+            font-weight: 700;
+            font-size: 2rem;
             letter-spacing: 2px;
-            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
-            margin-bottom: 12px;
-            word-break: break-word;
-        }
-        h1 span {
-            background: linear-gradient(135deg, #ffd966, #f7b731);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
+            text-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+            margin-bottom: 20px;
+            text-align: center;
         }
 
         .roleta-wrapper {
             position: relative;
             width: 100%;
-            max-width: 480px;
-            margin: 0 auto;
+            max-width: 500px;
             aspect-ratio: 1/1;
-            touch-action: none;
+            margin: 0 auto 20px;
         }
 
         canvas {
@@ -65,144 +59,172 @@
             width: 100% !important;
             height: 100% !important;
             border-radius: 50%;
-            box-shadow: 0 0 0 6px rgba(255, 215, 100, 0.5), 0 8px 32px rgba(0, 0, 0, 0.7);
-            transition: box-shadow 0.3s;
-            background: #2d3f4e;
+            box-shadow: 0 0 0 8px rgba(255, 215, 0, 0.6),
+                0 0 0 12px rgba(255, 215, 0, 0.2),
+                0 12px 40px rgba(0, 0, 0, 0.6);
+            background: #2d2d44;
+            transition: box-shadow 0.3s ease;
             cursor: pointer;
         }
 
-        /* Ponteiro fixo (triângulo) */
+        canvas:hover {
+            box-shadow: 0 0 0 8px #ffd700,
+                0 0 0 16px rgba(255, 215, 0, 0.3),
+                0 16px 48px rgba(0, 0, 0, 0.7);
+        }
+
+        /* Ponteiro fixo no topo */
         .pointer {
             position: absolute;
-            top: -6px;
+            top: -18px;
             left: 50%;
             transform: translateX(-50%);
             width: 0;
             height: 0;
             border-left: 22px solid transparent;
             border-right: 22px solid transparent;
-            border-top: 38px solid #f7d44a;
-            filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.6));
+            border-top: 40px solid #ffd700;
+            filter: drop-shadow(0 6px 12px rgba(255, 215, 0, 0.7));
             z-index: 10;
-            pointer-events: none;
         }
+
         .pointer::after {
             content: '';
             position: absolute;
-            top: -42px;
+            top: -46px;
             left: 50%;
             transform: translateX(-50%);
-            width: 14px;
-            height: 14px;
-            background: radial-gradient(circle, #fff4d0, #e6b422);
+            width: 16px;
+            height: 16px;
+            background: #ffd700;
             border-radius: 50%;
-            box-shadow: 0 0 12px #f7b731;
+            box-shadow: 0 0 20px #ffd700;
         }
 
         .controls {
             display: flex;
-            flex-direction: column;
+            flex-wrap: wrap;
+            justify-content: center;
             align-items: center;
-            gap: 16px;
-            margin-top: 28px;
+            gap: 20px;
+            margin-top: 10px;
+            width: 100%;
         }
 
         .btn-girar {
-            background: linear-gradient(135deg, #f7d44a, #e6a020);
+            background: linear-gradient(135deg, #f7971e, #ffd200);
             border: none;
             border-radius: 60px;
             padding: 16px 48px;
-            font-size: clamp(1.2rem, 4vw, 1.8rem);
+            font-size: 1.5rem;
             font-weight: 700;
-            color: #1e2b36;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            box-shadow: 0 8px 0 #a0741a, 0 10px 24px rgba(0, 0, 0, 0.4);
-            transition: all 0.08s linear;
+            color: #1a1a2e;
+            letter-spacing: 1px;
+            box-shadow: 0 8px 24px rgba(255, 215, 0, 0.4);
+            transition: all 0.25s ease;
             cursor: pointer;
-            touch-action: manipulation;
-            width: 100%;
-            max-width: 280px;
-            border: 1px solid rgba(255, 255, 200, 0.3);
+            flex: 1 1 auto;
+            min-width: 160px;
+            text-transform: uppercase;
         }
-        .btn-girar:active {
-            transform: translateY(6px);
-            box-shadow: 0 2px 0 #a0741a, 0 6px 16px rgba(0, 0, 0, 0.5);
+
+        .btn-girar:hover:not(:disabled) {
+            transform: scale(1.05);
+            box-shadow: 0 12px 36px rgba(255, 215, 0, 0.6);
         }
+
+        .btn-girar:active:not(:disabled) {
+            transform: scale(0.95);
+        }
+
         .btn-girar:disabled {
             opacity: 0.5;
-            transform: translateY(4px);
-            box-shadow: 0 4px 0 #7a5a14;
-            pointer-events: none;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: 0 4px 12px rgba(255, 215, 0, 0.2);
         }
 
         .resultado {
             background: rgba(0, 0, 0, 0.5);
-            backdrop-filter: blur(6px);
-            border-radius: 50px;
-            padding: 14px 28px;
-            color: #fff6e0;
-            font-size: clamp(1.2rem, 4.5vw, 2rem);
+            backdrop-filter: blur(8px);
+            border-radius: 60px;
+            padding: 14px 32px;
+            font-size: 1.8rem;
             font-weight: 600;
+            color: #f8f9fa;
             text-align: center;
             min-height: 4.2rem;
+            min-width: 200px;
+            flex: 1 1 auto;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            box-shadow: inset 0 4px 12px rgba(0, 0, 0, 0.3);
             display: flex;
             align-items: center;
             justify-content: center;
-            border: 1px solid rgba(255, 215, 100, 0.25);
-            width: 100%;
-            max-width: 400px;
-            word-break: break-word;
-            line-height: 1.3;
-            box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.4);
-            transition: all 0.3s;
-        }
-        .resultado span {
-            color: #ffd966;
-            margin-left: 8px;
-        }
-
-        .footer {
-            margin-top: 20px;
-            color: rgba(255, 255, 255, 0.3);
-            font-size: 0.75rem;
-            text-align: center;
             letter-spacing: 0.5px;
+            transition: all 0.3s ease;
         }
 
-        /* Responsivo extra */
-        @media (max-width: 500px) {
+        .resultado.destaque {
+            color: #ffd700;
+            text-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+            border-color: #ffd700;
+        }
+
+        @media (max-width: 600px) {
             .container {
-                padding: 16px 12px 24px;
+                padding: 20px 16px 28px;
                 border-radius: 32px;
             }
+
+            h1 {
+                font-size: 1.6rem;
+                margin-bottom: 12px;
+            }
+
+            .btn-girar {
+                font-size: 1.2rem;
+                padding: 14px 28px;
+                min-width: 120px;
+            }
+
+            .resultado {
+                font-size: 1.4rem;
+                padding: 12px 20px;
+                min-height: 3.6rem;
+                min-width: 140px;
+            }
+
             .pointer {
-                top: -4px;
+                top: -14px;
                 border-left-width: 16px;
                 border-right-width: 16px;
-                border-top-width: 28px;
+                border-top-width: 30px;
             }
+
             .pointer::after {
-                width: 10px;
-                height: 10px;
-                top: -32px;
-            }
-            .btn-girar {
-                padding: 14px 20px;
-                max-width: 220px;
+                top: -36px;
+                width: 12px;
+                height: 12px;
             }
         }
-        @media (max-width: 380px) {
-            .pointer {
-                border-left-width: 12px;
-                border-right-width: 12px;
-                border-top-width: 22px;
-                top: -2px;
+
+        @media (max-width: 400px) {
+            .btn-girar {
+                font-size: 1rem;
+                padding: 12px 20px;
+                min-width: 100px;
             }
-            .pointer::after {
-                width: 8px;
-                height: 8px;
-                top: -26px;
+
+            .resultado {
+                font-size: 1.2rem;
+                padding: 10px 16px;
+                min-height: 3rem;
+                min-width: 100px;
+            }
+
+            h1 {
+                font-size: 1.3rem;
             }
         }
     </style>
@@ -210,7 +232,7 @@
 <body>
 
     <div class="container">
-        <h1>🎯 <span>Roleta dos Esportes</span></h1>
+        <h1>🎲 Roleta da Sorte</h1>
 
         <div class="roleta-wrapper">
             <canvas id="roletaCanvas" width="600" height="600"></canvas>
@@ -218,261 +240,208 @@
         </div>
 
         <div class="controls">
-            <button class="btn-girar" id="btnGirar">Girar!</button>
-            <div class="resultado" id="resultadoDisplay">
-                🏆 <span id="resultadoTexto">?</span>
-            </div>
+            <button class="btn-girar" id="btnGirar">Girar</button>
+            <div class="resultado" id="resultado">—</div>
         </div>
-        <div class="footer">Clique no botão ou toque na roleta</div>
     </div>
 
     <script>
         (function() {
-            // ----- DADOS -----
-            const atividades = [
-                { nome: 'CAMINADA', cor: '#4CAF50' },
-                { nome: 'CORRIDA', cor: '#FF5722' },
-                { nome: 'BICICLETA', cor: '#2196F3' },
-                { nome: 'AERÓBICA', cor: '#E91E63' },
-                { nome: 'ACADEMIA', cor: '#9C27B0' },
-                { nome: 'FUNCIONAL', cor: '#FF9800' },
-                { nome: 'NÃO FAZER NADA', cor: '#607D8B' },
-                { nome: 'IR A PISCINA', cor: '#00BCD4' },
-                { nome: 'IR A PRAIA', cor: '#FFEB3B' },
-                { nome: 'FICAR DORMINDO', cor: '#3F51B5' }
+            // ---------- DADOS ----------
+            const opcoes = [
+                { nome: 'CAMINHADA', cor: '#FF6B6B' },
+                { nome: 'CORRIDA', cor: '#4ECDC4' },
+                { nome: 'BICICLETA', cor: '#45B7D1' },
+                { nome: 'AERÓBICA', cor: '#96CEB4' },
+                { nome: 'ACADEMIA', cor: '#FFEEAD' },
+                { nome: 'FUNCIONAL', cor: '#D4A5A5' },
+                { nome: 'NÃO FAZER NADA', cor: '#9B59B6' },
+                { nome: 'IR A PISCINA', cor: '#3498DB' },
+                { nome: 'IR A PRAIA', cor: '#E67E22' },
+                { nome: 'FICAR DORMINDO', cor: '#2ECC71' }
             ];
 
-            const NUM_SEGMENTOS = atividades.length;
-            const ANGULO_SEG = (2 * Math.PI) / NUM_SEGMENTOS;
+            const N = opcoes.length;
+            const anguloSetor = (2 * Math.PI) / N;
 
-            // ----- ELEMENTOS -----
+            // ---------- CANVAS ----------
             const canvas = document.getElementById('roletaCanvas');
             const ctx = canvas.getContext('2d');
-            const btnGirar = document.getElementById('btnGirar');
-            const resultadoTexto = document.getElementById('resultadoTexto');
 
-            // ----- ESTADO -----
-            let anguloAtual = 0; // rotação em radianos
+            // Dimensões lógicas (sempre 600x600, mas renderizamos com CSS)
+            const W = 600;
+            const H = 600;
+            canvas.width = W;
+            canvas.height = H;
+            const centroX = W / 2;
+            const centroY = H / 2;
+            const raio = W / 2 - 20; // margem
+
+            // ---------- ESTADO ----------
+            let anguloAtual = 0; // em radianos
             let girando = false;
             let animId = null;
-            let velocidade = 0;
-            let desaceleracao = 0.985; // fator de amortecimento
-            let anguloDestino = 0;
-            let resolvido = false;
 
-            // ----- DIMENSÕES RESPONSIVAS -----
-            function resizeCanvas() {
-                const wrapper = canvas.parentElement;
-                const rect = wrapper.getBoundingClientRect();
-                // O canvas já tem 600x600 interno, mas o CSS redimensiona.
-                // Não precisa redesenhar toda hora, apenas manter a qualidade.
-                // O desenho é feito sempre com base no tamanho lógico 600.
-            }
+            // Elementos UI
+            const btnGirar = document.getElementById('btnGirar');
+            const resultadoDiv = document.getElementById('resultado');
 
-            // ----- DESENHO DA ROLETA -----
-            function desenharRoleta(anguloRotacao) {
-                const w = canvas.width; // 600
-                const h = canvas.height;
-                const raio = Math.min(w, h) * 0.44;
-                const cx = w / 2;
-                const cy = h / 2;
+            // ---------- DESENHO ----------
+            function desenharRoleta(angulo) {
+                ctx.clearRect(0, 0, W, H);
 
-                ctx.clearRect(0, 0, w, h);
-
-                // Sombra suave
-                ctx.shadowColor = 'rgba(0,0,0,0.3)';
-                ctx.shadowBlur = 20;
+                // Sombra suave no círculo
+                ctx.shadowColor = 'rgba(0,0,0,0.5)';
+                ctx.shadowBlur = 30;
                 ctx.shadowOffsetX = 0;
-                ctx.shadowOffsetY = 4;
+                ctx.shadowOffsetY = 8;
 
-                // Desenha cada segmento
-                for (let i = 0; i < NUM_SEGMENTOS; i++) {
-                    const inicio = i * ANGULO_SEG + anguloRotacao;
-                    const fim = inicio + ANGULO_SEG;
+                // Desenha cada setor
+                for (let i = 0; i < N; i++) {
+                    const inicio = i * anguloSetor - Math.PI / 2 + angulo;
+                    const fim = (i + 1) * anguloSetor - Math.PI / 2 + angulo;
 
-                    // Cor
+                    // Setor
                     ctx.beginPath();
-                    ctx.moveTo(cx, cy);
-                    ctx.arc(cx, cy, raio, inicio, fim);
+                    ctx.moveTo(centroX, centroY);
+                    ctx.arc(centroX, centroY, raio, inicio, fim);
                     ctx.closePath();
 
-                    // Gradiente sutil para dar profundidade
-                    const grad = ctx.createRadialGradient(cx, cy, 0, cx, cy, raio);
-                    const base = atividades[i].cor;
-                    grad.addColorStop(0, lightenColor(base, 30));
-                    grad.addColorStop(1, base);
-                    ctx.fillStyle = grad;
+                    ctx.fillStyle = opcoes[i].cor;
                     ctx.fill();
-                    ctx.shadowBlur = 0; // sem sombra nas bordas internas
-                    ctx.strokeStyle = 'rgba(255,255,240,0.2)';
-                    ctx.lineWidth = 1.5;
+                    ctx.strokeStyle = '#ffffff';
+                    ctx.lineWidth = 2.5;
                     ctx.stroke();
 
                     // Texto
+                    const meioAngulo = inicio + anguloSetor / 2;
+                    const distanciaTexto = raio * 0.65;
+                    const tx = centroX + Math.cos(meioAngulo) * distanciaTexto;
+                    const ty = centroY + Math.sin(meioAngulo) * distanciaTexto;
+
                     ctx.save();
-                    ctx.translate(cx, cy);
-                    ctx.rotate(inicio + ANGULO_SEG / 2);
+                    ctx.translate(tx, ty);
+                    ctx.rotate(meioAngulo + (meioAngulo > Math.PI / 2 ? Math.PI : 0));
+                    ctx.font = 'bold 18px "Segoe UI", sans-serif';
                     ctx.textAlign = 'center';
                     ctx.textBaseline = 'middle';
-                    ctx.font = `bold ${raio * 0.13}px 'Segoe UI', system-ui, sans-serif`;
-                    ctx.shadowColor = 'rgba(0,0,0,0.7)';
-                    ctx.shadowBlur = 8;
+                    ctx.shadowColor = 'rgba(0,0,0,0.8)';
+                    ctx.shadowBlur = 12;
                     ctx.shadowOffsetX = 2;
                     ctx.shadowOffsetY = 2;
-
-                    // Texto branco com contorno
-                    const texto = atividades[i].nome;
-                    const distanciaTexto = raio * 0.68;
-                    ctx.fillStyle = '#FFFFFF';
-                    ctx.strokeStyle = 'rgba(0,0,0,0.5)';
-                    ctx.lineWidth = 3;
-                    ctx.strokeText(texto, distanciaTexto, 0);
-                    ctx.fillText(texto, distanciaTexto, 0);
-
+                    ctx.fillStyle = '#fff';
+                    ctx.fillText(opcoes[i].nome, 0, 0);
                     ctx.restore();
                 }
 
                 // Círculo central decorativo
-                ctx.shadowBlur = 18;
-                ctx.shadowColor = 'rgba(0,0,0,0.5)';
+                ctx.shadowBlur = 20;
                 ctx.beginPath();
-                ctx.arc(cx, cy, raio * 0.16, 0, 2 * Math.PI);
-                ctx.fillStyle = '#1e2b36';
+                ctx.arc(centroX, centroY, 30, 0, 2 * Math.PI);
+                ctx.fillStyle = '#2d2d44';
                 ctx.fill();
-                ctx.strokeStyle = '#f7d44a';
+                ctx.strokeStyle = '#ffd700';
                 ctx.lineWidth = 4;
                 ctx.stroke();
 
-                ctx.shadowBlur = 0;
-                // pequeno brilho
-                ctx.beginPath();
-                ctx.arc(cx - 8, cy - 10, raio * 0.04, 0, 2 * Math.PI);
-                ctx.fillStyle = 'rgba(255,255,240,0.2)';
-                ctx.fill();
+                ctx.shadowBlur = 0; // reset
             }
 
-            // Função auxiliar para clarear cor (simples)
-            function lightenColor(hex, percent) {
-                const num = parseInt(hex.slice(1), 16);
-                const r = Math.min(255, (num >> 16) + percent);
-                const g = Math.min(255, ((num >> 8) & 0x00FF) + percent);
-                const b = Math.min(255, (num & 0x0000FF) + percent);
-                return `rgb(${r},${g},${b})`;
+            // ---------- LÓGICA DE SORTEIO ----------
+            function getIndiceSorteado(angulo) {
+                // Ângulo normalizado de -angulo (pois o topo é -PI/2)
+                let norm = ((-angulo) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI);
+                let idx = Math.floor(norm / anguloSetor);
+                return idx % N;
             }
 
-            // ----- LÓGICA DE SORTEIO -----
-            function sortearIndice(anguloRotacao) {
-                // O ponteiro está em cima (ângulo -PI/2 ou 3*PI/2)
-                // Ajustamos para achar qual segmento está no topo (12h)
-                const ponteiroAng = -Math.PI / 2; // topo
-                // Normaliza o ângulo da roleta
-                let anguloNormalizado = anguloRotacao % (2 * Math.PI);
-                if (anguloNormalizado < 0) anguloNormalizado += 2 * Math.PI;
-                // Ângulo do ponteiro em relação ao sistema da roleta
-                let angPonteiro = ponteiroAng - anguloNormalizado;
-                angPonteiro = ((angPonteiro % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI);
-                const idx = Math.floor(angPonteiro / ANGULO_SEG);
-                return idx % NUM_SEGMENTOS;
-            }
+            function girar() {
+                if (girando) return;
+                girando = true;
+                btnGirar.disabled = true;
+                resultadoDiv.textContent = '⏳ Girando...';
+                resultadoDiv.classList.remove('destaque');
 
-            // ----- ANIMAÇÃO -----
-            function animarRoleta() {
-                if (!girando) return;
+                // Escolhe um índice aleatório
+                const targetIndex = Math.floor(Math.random() * N);
 
-                // Aplica desaceleração
-                velocidade *= desaceleracao;
+                // Gera um offset aleatório dentro do setor alvo
+                const offset = Math.random() * anguloSetor;
 
-                // Se muito lento, para
-                if (Math.abs(velocidade) < 0.002) {
-                    velocidade = 0;
-                    girando = false;
-                    if (animId) {
-                        cancelAnimationFrame(animId);
+                // Ângulo final: queremos que o setor targetIndex fique no topo.
+                // Fórmula: anguloFinal = - (targetIndex * anguloSetor + offset) + k * 2*PI
+                const voltasExtras = 5 + Math.floor(Math.random() * 4); // 5 a 8 voltas
+                const anguloFinal = -(targetIndex * anguloSetor + offset) + voltasExtras * 2 * Math.PI;
+
+                const anguloInicial = anguloAtual;
+                const delta = anguloFinal - anguloInicial;
+                const duracao = 4000 + Math.random() * 1000; // 4~5 segundos
+                const inicio = performance.now();
+
+                function animar(timestamp) {
+                    const progress = Math.min((timestamp - inicio) / duracao, 1);
+                    // Easing cúbico: desaceleração forte
+                    const ease = 1 - Math.pow(1 - progress, 3);
+                    const anguloAtualAnim = anguloInicial + delta * ease;
+
+                    desenharRoleta(anguloAtualAnim);
+
+                    if (progress < 1) {
+                        animId = requestAnimationFrame(animar);
+                    } else {
+                        // Finalizou
+                        anguloAtual = anguloFinal;
+                        desenharRoleta(anguloAtual);
+
+                        const sorteado = getIndiceSorteado(anguloAtual);
+                        const nomeSorteado = opcoes[sorteado].nome;
+                        resultadoDiv.textContent = `🏆 ${nomeSorteado}`;
+                        resultadoDiv.classList.add('destaque');
+
+                        girando = false;
+                        btnGirar.disabled = false;
                         animId = null;
                     }
-                    // Determina o resultado final
-                    const idx = sortearIndice(anguloAtual);
-                    resultadoTexto.textContent = atividades[idx].nome;
-                    btnGirar.disabled = false;
-                    resolvido = true;
-                    return;
                 }
 
-                anguloAtual += velocidade;
-                desenharRoleta(anguloAtual);
-
-                animId = requestAnimationFrame(animarRoleta);
+                animId = requestAnimationFrame(animar);
             }
 
-            // ----- INICIAR GIRO -----
-            function iniciarGiro() {
-                if (girando) return;
-                // Reseta estado
-                if (animId) {
-                    cancelAnimationFrame(animId);
-                    animId = null;
-                }
-                girando = true;
-                resolvido = false;
-                btnGirar.disabled = true;
-                resultadoTexto.textContent = '...';
+            // ---------- EVENTOS ----------
+            btnGirar.addEventListener('click', girar);
 
-                // Velocidade inicial alta com aleatoriedade
-                velocidade = 0.8 + Math.random() * 0.6;
-                // Sentido horário (positivo)
-                if (Math.random() > 0.5) velocidade *= -1; // às vezes anti-horário
-                // Fator de desaceleração variável para dar imprevisibilidade
-                desaceleracao = 0.975 + Math.random() * 0.018;
+            // Também gira ao clicar na roleta (exceto se já girando)
+            canvas.addEventListener('click', () => {
+                if (!girando) girar();
+            });
 
-                // Adiciona um pequeno offset aleatório para não cair sempre no mesmo lugar
-                // (já que a velocidade e o ponto de parada são determinísticos com a desaceleração)
-                // Vamos adicionar um pequeno empurrão extra no ângulo
-                anguloAtual += (Math.random() - 0.5) * 0.2;
-
-                animarRoleta();
+            // ---------- INICIALIZAÇÃO ----------
+            function init() {
+                desenharRoleta(0);
+                // Sorteia um resultado inicial (opcional)
+                // Deixa em branco
             }
 
-            // ----- EVENTOS -----
-            btnGirar.addEventListener('click', iniciarGiro);
+            init();
 
-            // Toque no canvas também dispara
-            canvas.addEventListener('click', iniciarGiro);
-            canvas.addEventListener('touchstart', function(e) {
-                e.preventDefault();
-                iniciarGiro();
-            }, { passive: false });
+            // ---------- RESPONSIVIDADE (redesenhar ao redimensionar) ----------
+            // O canvas já é redimensionado via CSS, mas precisamos garantir que o desenho
+            // seja refeito se o tamanho lógico mudar. Como mantemos 600x600 fixo,
+            // não há problema. Mas se quisermos redesenhar ao mudar tamanho da tela,
+            // podemos chamar desenharRoleta(anguloAtual) em um resize.
+            // Como o canvas tem tamanho fixo em pixels (600x600) e é escalado via CSS,
+            // o desenho permanece nítido.
+            // Se o usuário redimensionar a janela, não precisamos refazer o desenho,
+            // pois o canvas não muda de resolução.
+            // Mas para garantir que o texto se adapte, já está bom.
 
-            // Tecla espaço
-            document.addEventListener('keydown', function(e) {
-                if (e.code === 'Space' && !e.repeat) {
-                    e.preventDefault();
-                    iniciarGiro();
-                }
-            });
+            // Pequeno ajuste: se a tela for muito pequena, o texto pode ficar grande.
+            // Poderíamos reduzir a fonte dinamicamente, mas para simplicidade,
+            // já usamos 18px que funciona bem na maioria dos tamanhos.
 
-            // ----- REDIMENSIONAMENTO -----
-            // Apenas redesenhando quando redimensionar para manter qualidade
-            let resizeTimer;
-            window.addEventListener('resize', function() {
-                clearTimeout(resizeTimer);
-                resizeTimer = setTimeout(() => {
-                    desenharRoleta(anguloAtual);
-                }, 100);
-            });
-
-            // ----- INICIALIZAÇÃO -----
-            // Gira um pouco aleatoriamente para não começar sempre igual
-            anguloAtual = Math.random() * 2 * Math.PI;
-            desenharRoleta(anguloAtual);
-            // Sorteia um resultado inicial (opcional)
-            const idxInicial = sortearIndice(anguloAtual);
-            resultadoTexto.textContent = atividades[idxInicial].nome;
-
-            // Prevenir context menu no canvas
-            canvas.addEventListener('contextmenu', e => e.preventDefault());
-
-            console.log('Roleta da sorte pronta! 🎡');
+            console.log('Roleta da sorte carregada!');
         })();
     </script>
+
 </body>
 </html>
